@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stop Using AI Like a Junk Drawer</title>
+  <style>
+    :root {
+      --ink: #13231f;
+      --muted: #53615d;
+      --paper: #f7f3ea;
+      --paper-2: #fffaf0;
+      --card: #ffffff;
+      --teal: #158d80;
+      --teal-dark: #0b5e55;
+      --mint: #d9f0ea;
+      --line: #d8ded8;
+      --danger: #b7463f;
+      --gold: #c7a550;
+      --shadow: 0 18px 50px rgba(19, 35, 31, 0.12);
+      --radius: 22px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(21, 141, 128, 0.16), transparent 34rem),
+        linear-gradient(180deg, var(--paper), #f1efe7 45%, #eef2ed);
+      line-height: 1.5;
+    }
+
+    a { color: var(--teal-dark); }
+
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 24px; }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      padding: 10px 0;
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: var(--teal);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      box-shadow: 0 10px 24px rgba(21, 141, 128, 0.28);
+    }
+
+    .nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav a, .tiny-button {
+      text-decoration: none;
+      background: rgba(255,255,255,0.72);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      padding: 9px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      box-shadow: 0 6px 16px rgba(19,35,31,0.05);
+      cursor: pointer;
+    }
+
+    .nav a:hover, .tiny-button:hover { border-color: var(--teal); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 30px;
+      align-items: center;
+      padding: 34px;
+      background: rgba(255,255,255,0.7);
+      border: 1px solid rgba(216,222,216,0.8);
+      border-radius: 32px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -8rem -8rem auto;
+      width: 22rem;
+      height: 22rem;
+      background: rgba(21, 141, 128, 0.10);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--teal-dark);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .spark { width: 10px; height: 10px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 8px rgba(21,141,128,0.12); }
+
+    h1, h2, h3 { line-height: 1.05; letter-spacing: -0.045em; margin: 0; }
+
+    h1 { font-size: clamp(2.35rem, 7vw, 5.8rem); max-width: 10ch; }
+
+    h2 { font-size: clamp(1.9rem, 4vw, 3.4rem); margin-bottom: 12px; }
+
+    h3 { font-size: 1.2rem; }
+
+    .lead {
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      color: var(--muted);
+      max-width: 58ch;
+      margin: 18px 0 26px;
+    }
+
+    .hero-actions, .row-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 17px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: var(--teal);
+      color: #fff;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 14px 28px rgba(21, 141, 128, 0.22);
+    }
+
+    .button.secondary {
+      background: #fff;
+      color: var(--ink);
+      border-color: var(--line);
+      box-shadow: none;
+    }
+
+    .button:hover { transform: translateY(-1px); }
+
+    .section { margin-top: 34px; }
+
+    .section-header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 16px;
+    }
+
+    .section-header p { margin: 0; color: var(--muted); max-width: 60ch; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+
+    .card {
+      background: rgba(255,255,255,0.82);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(19,35,31,0.07);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card.tight { padding: 16px; }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--mint);
+      color: var(--teal-dark);
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .bad-tag { background: #f8dedb; color: #802c27; }
+    .gold-tag { background: #f5ebcd; color: #695014; }
+
+    .card p { color: var(--muted); margin: 10px 0 0; }
+
+    .compare {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .arrow {
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+      color: var(--teal-dark);
+      font-weight: 900;
+    }
+
+    .junk-panel {
+      min-height: 520px;
+      background: #fffaf0;
+      border-radius: 28px;
+      border: 1px solid var(--line);
+      padding: 16px;
+      position: relative;
+      box-shadow: inset 0 0 0 8px rgba(21,141,128,0.05), var(--shadow);
+    }
+
+    .art-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    svg { width: 100%; height: auto; display: block; }
+
+    .tool-piece { cursor: pointer; transition: transform 0.2s ease, filter 0.2s ease; }
+    .tool-piece:hover { transform: translateY(-4px); filter: drop-shadow(0 10px 10px rgba(19,35,31,0.2)); }
+
+    .drawer-message {
+      min-height: 70px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px;
+      font-weight: 700;
+    }
+
+    .drawer-message span { display: block; color: var(--muted); font-weight: 500; margin-top: 4px; }
+
+    .accordion { display: grid; gap: 10px; }
+
+    details {
+      background: rgba(255,255,255,0.88);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(19,35,31,0.05);
+    }
+
+    summary {
+      cursor: pointer;
+      padding: 16px 18px;
+      font-weight: 900;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font-size: 1.4rem; color: var(--teal); }
+    details[open] summary::after { content: "−"; }
+    details p, details ul { padding: 0 18px 18px; margin: 0; color: var(--muted); }
+    details ul { padding-left: 38px; }
+
+    .builder {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    label {
+      display: block;
+      font-weight: 800;
+      margin: 12px 0 6px;
+      color: var(--ink);
+    }
+
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 13px;
+      font: inherit;
+      background: #fff;
+      color: var(--ink);
+      outline-color: var(--teal);
+    }
+
+    textarea { min-height: 92px; resize: vertical; }
+
+    .output {
+      background: #10231f;
+      color: #eef8f5;
+      border-radius: 18px;
+      padding: 18px;
+      min-height: 420px;
+      white-space: pre-wrap;
+      font-family: var(--mono);
+      font-size: 0.92rem;
+      overflow: auto;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .starter-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+
+    .starter {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 18px;
+      padding: 14px;
+      cursor: pointer;
+      text-align: left;
+      min-height: 126px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .starter:hover { transform: translateY(-2px); border-color: var(--teal); }
+    .starter strong { display: block; letter-spacing: -0.02em; }
+    .starter span { color: var(--muted); display: block; margin-top: 8px; font-size: 0.92rem; }
+
+    .checklist { display: grid; gap: 10px; }
+
+    .check-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 12px;
+      align-items: start;
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 14px;
+      border-radius: 16px;
+    }
+
+    .check-item input { width: 22px; height: 22px; accent-color: var(--teal); margin-top: 1px; }
+    .check-item strong { display: block; }
+    .check-item span { color: var(--muted); }
+
+    .progress-wrap {
+      height: 15px;
+      border-radius: 999px;
+      background: #dde7e2;
+      overflow: hidden;
+      border: 1px solid rgba(19,35,31,0.08);
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--teal);
+      transition: width 0.3s ease;
+    }
+
+    .table-like { display: grid; gap: 10px; }
+
+    .role-row {
+      display: grid;
+      grid-template-columns: 0.32fr 0.68fr;
+      gap: 12px;
+      padding: 13px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+
+    .role-row b { color: var(--teal-dark); }
+    .role-row span { color: var(--muted); }
+
+    .callout {
+      border-left: 6px solid var(--teal);
+      background: #ffffff;
+      padding: 18px;
+      border-radius: 18px;
+      box-shadow: 0 8px 20px rgba(19,35,31,0.06);
+    }
+
+    .callout strong { font-size: 1.1rem; }
+    .callout p { margin: 8px 0 0; color: var(--muted); }
+
+    .footer {
+      margin: 46px 0 16px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(120px);
+      background: #10231f;
+      color: #fff;
+      border-radius: 999px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease;
+      z-index: 100;
+      font-weight: 800;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    .pill-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .pill { background: #fff; border: 1px solid var(--line); padding: 8px 10px; border-radius: 999px; color: var(--muted); font-size: 0.92rem; }
+
+    @media (max-width: 920px) {
+      .hero, .builder, .compare, .grid-2 { grid-template-columns: 1fr; }
+      .grid-3, .starter-grid { grid-template-columns: 1fr 1fr; }
+      .arrow { transform: rotate(90deg); }
+      .topbar { position: static; align-items: flex-start; flex-direction: column; }
+      .nav { justify-content: flex-start; }
+    }
+
+    @media (max-width: 560px) {
+      .wrap { padding: 14px; }
+      .hero { padding: 22px; border-radius: 24px; }
+      .grid-3, .starter-grid { grid-template-columns: 1fr; }
+      .role-row { grid-template-columns: 1fr; }
+      .nav a { font-size: 0.82rem; padding: 8px 10px; }
+    }
+
+    @media print {
+      .topbar, .hero-actions, .row-actions, .toast, .tiny-button { display: none !important; }
+      body { background: white; }
+      .card, .hero, details, .junk-panel { box-shadow: none; }
+      details { break-inside: avoid; }
+      details:not([open]) > *:not(summary) { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar" aria-label="Page navigation">
+      <div class="brand"><span class="brand-mark">D</span><span>Dave Ashby: Helping You Think with AI</span></div>
+      <nav class="nav">
+        <a href="#why">Why Projects</a>
+        <a href="#steps">Setup</a>
+        <a href="#builder">Build One</a>
+        <a href="#checklist">Checklist</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <div class="eyebrow"><span class="spark"></span>AI organization without the pain cave</div>
+          <h1>Stop using AI like a junk drawer.</h1>
+          <p class="lead">A regular chat is fine for quick questions. But when the work matters, make a Project. A Project is an AI employee with a job description, reference files, rules, and repeatable tasks.</p>
+          <div class="hero-actions">
+            <a class="button" href="#builder">Build your first AI employee</a>
+            <a class="button secondary" href="#steps">Show me the setup</a>
+          </div>
+        </div>
+        <div class="junk-panel" aria-label="Interactive messy drawer artwork">
+          <svg viewBox="0 0 760 560" role="img" aria-labelledby="drawerTitle drawerDesc">
+            <title id="drawerTitle">A messy drawer becoming an organized AI project workspace</title>
+            <desc id="drawerDesc">A cluttered drawer of buried tools on the left and organized AI worker stations on the right.</desc>
+            <defs>
+              <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#13231f" flood-opacity="0.18"/>
+              </filter>
+            </defs>
+
+            <rect x="20" y="28" width="720" height="500" rx="34" fill="#f3ebdc" stroke="#c9cfc8" stroke-width="4"/>
+            <line x1="380" y1="62" x2="380" y2="494" stroke="#c9cfc8" stroke-width="4" stroke-dasharray="10 10"/>
+            <text x="70" y="82" font-size="28" font-weight="900" fill="#13231f">Chat junk drawer</text>
+            <text x="430" y="82" font-size="28" font-weight="900" fill="#13231f">Project employee</text>
+
+            <g id="drawerClutter">
+              <rect x="57" y="116" width="282" height="336" rx="22" fill="#fff8e9" stroke="#c9cfc8" stroke-width="3"/>
+              <path d="M72 392 C112 330, 178 404, 236 338 S313 361, 326 299" fill="none" stroke="#b7463f" stroke-width="12" stroke-linecap="round" opacity="0.5"/>
+              <g class="tool-piece" data-message="That useful document is buried." data-detail="In a Project, files belong beside the work instead of hiding in a chat swamp.">
+                <rect x="94" y="142" width="120" height="150" rx="12" fill="#fff" stroke="#87908b" stroke-width="3" transform="rotate(-13 154 217)" filter="url(#shadow)"/>
+                <line x1="115" y1="170" x2="188" y2="154" stroke="#53615d" stroke-width="5" transform="rotate(-13 154 217)"/>
+                <line x1="116" y1="198" x2="190" y2="182" stroke="#d8ded8" stroke-width="5" transform="rotate(-13 154 217)"/>
+                <line x1="116" y1="226" x2="178" y2="213" stroke="#d8ded8" stroke-width="5" transform="rotate(-13 154 217)"/>
+              </g>
+              <g class="tool-piece" data-message="The task is clear once, then lost forever." data-detail="A Project preserves the purpose so you do not re-explain the job every morning.">
+                <rect x="210" y="160" width="92" height="92" rx="18" fill="#d9f0ea" stroke="#158d80" stroke-width="4" transform="rotate(12 256 206)" filter="url(#shadow)"/>
+                <path d="M232 205 l18 18 l36 -45" fill="none" stroke="#0b5e55" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" transform="rotate(12 256 206)"/>
+              </g>
+              <g class="tool-piece" data-message="Tone gets wobbly." data-detail="Project instructions keep the voice, boundaries, and output format steady.">
+                <path d="M112 331 h150 a28 28 0 0 1 28 28 v24 a28 28 0 0 1 -28 28 h-77 l-46 38 v-38 h-27 a28 28 0 0 1 -28 -28 v-24 a28 28 0 0 1 28 -28z" fill="#fff" stroke="#c7a550" stroke-width="4" transform="rotate(8 186 390)" filter="url(#shadow)"/>
+                <circle cx="140" cy="373" r="7" fill="#c7a550"/>
+                <circle cx="185" cy="373" r="7" fill="#c7a550"/>
+                <circle cx="230" cy="373" r="7" fill="#c7a550"/>
+              </g>
+              <g class="tool-piece" data-message="Random chats turn into fog." data-detail="A Project gives each kind of work a named home, like Finance Helper, Writing Partner, or Spreadsheet Wrangler.">
+                <path d="M178 264 l110 -28 l21 81 l-110 28z" fill="#f8dedb" stroke="#b7463f" stroke-width="4" filter="url(#shadow)"/>
+                <path d="M208 284 l56 -14" stroke="#b7463f" stroke-width="5"/>
+                <path d="M215 310 l54 -14" stroke="#b7463f" stroke-width="5"/>
+              </g>
+              <path d="M80 124 C114 110, 128 126, 154 114" fill="none" stroke="#13231f" stroke-width="3" opacity="0.25"/>
+              <path d="M268 431 C305 418, 308 448, 335 427" fill="none" stroke="#13231f" stroke-width="3" opacity="0.25"/>
+            </g>
+
+            <g id="organized">
+              <rect x="424" y="116" width="260" height="336" rx="22" fill="#ffffff" stroke="#c9cfc8" stroke-width="3"/>
+              <rect x="452" y="146" width="204" height="58" rx="16" fill="#d9f0ea" stroke="#158d80" stroke-width="3"/>
+              <text x="475" y="182" font-size="22" font-weight="900" fill="#0b5e55">Job Description</text>
+
+              <g transform="translate(452 232)">
+                <rect width="204" height="52" rx="15" fill="#fffaf0" stroke="#c9cfc8" stroke-width="3"/>
+                <circle cx="28" cy="26" r="12" fill="#158d80"/>
+                <path d="M21 27 l6 6 l13 -17" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="52" y="33" font-size="18" font-weight="800" fill="#13231f">Tasks</text>
+              </g>
+              <g transform="translate(452 300)">
+                <rect width="204" height="52" rx="15" fill="#fffaf0" stroke="#c9cfc8" stroke-width="3"/>
+                <circle cx="28" cy="26" r="12" fill="#158d80"/>
+                <path d="M21 27 l6 6 l13 -17" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="52" y="33" font-size="18" font-weight="800" fill="#13231f">Files</text>
+              </g>
+              <g transform="translate(452 368)">
+                <rect width="204" height="52" rx="15" fill="#fffaf0" stroke="#c9cfc8" stroke-width="3"/>
+                <circle cx="28" cy="26" r="12" fill="#158d80"/>
+                <path d="M21 27 l6 6 l13 -17" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="52" y="33" font-size="18" font-weight="800" fill="#13231f">Rules</text>
+              </g>
+              <path d="M398 278 C421 254, 430 230, 452 204" fill="none" stroke="#158d80" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 14"/>
+              <path d="M431 205 l22 -4 l-6 22" fill="none" stroke="#158d80" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+
+            <text x="85" y="492" fill="#53615d" font-size="18">Click the buried tools.</text>
+            <text x="448" y="492" fill="#53615d" font-size="18">Same intelligence. Better workplace.</text>
+          </svg>
+          <div class="drawer-message" id="drawerMessage">Tap a buried tool in the drawer.<span>Each one shows what gets lost when every task lives in one giant chat.</span></div>
+        </div>
+      </section>
+
+      <section id="why" class="section">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow"><span class="spark"></span>The core shift</div>
+            <h2>A Project is not a folder. It is a worker.</h2>
+          </div>
+          <p>Think of a Project as a specific AI employee you hired for one job. The instructions are the job description. The files are the desk. The recurring prompts are the tasks.</p>
+        </div>
+
+        <div class="compare">
+          <article class="card">
+            <span class="tag bad-tag">The chat junk drawer</span>
+            <h3>Everything goes into one long chat.</h3>
+            <p>Recipes, work notes, family schedules, spreadsheet questions, gift ideas, business plans, random panic, and a half-buried prompt from three Tuesdays ago.</p>
+            <div class="pill-list">
+              <span class="pill">Hard to find</span>
+              <span class="pill">Context gets muddy</span>
+              <span class="pill">You repeat yourself</span>
+              <span class="pill">The AI guesses</span>
+            </div>
+          </article>
+          <div class="arrow" aria-hidden="true">➜</div>
+          <article class="card">
+            <span class="tag">The project employee</span>
+            <h3>Each Project gets one clear job.</h3>
+            <p>One Project for meal planning. One for a big spreadsheet. One for writing. One for a business. Each one knows its job, its style, and its source material.</p>
+            <div class="pill-list">
+              <span class="pill">Easy to return to</span>
+              <span class="pill">Cleaner context</span>
+              <span class="pill">Reusable workflow</span>
+              <span class="pill">Better answers</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="grid-3">
+          <article class="card">
+            <span class="tag gold-tag">Plain English</span>
+            <h3>Chat = conversation</h3>
+            <p>Use a normal chat for one-off questions, brainstorming, or quick answers. It is a scratchpad.</p>
+          </article>
+          <article class="card">
+            <span class="tag gold-tag">Better workplace</span>
+            <h3>Project = employee desk</h3>
+            <p>Use a Project when you will return to the work more than once or want the AI to follow a consistent role.</p>
+          </article>
+          <article class="card">
+            <span class="tag gold-tag">Skill minions</span>
+            <h3>Multiple Projects = tiny team</h3>
+            <p>Give each helper a job: organize, summarize, check, write, plan, teach, remind, or turn chaos into next steps.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="steps" class="section">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow"><span class="spark"></span>Setup recipe</div>
+            <h2>How to set up a Project in 15 minutes.</h2>
+          </div>
+          <p>Do not start with a beautiful system. Start with one messy repeat problem. Give it a home. Give it a worker.</p>
+        </div>
+
+        <div class="accordion">
+          <details open>
+            <summary>1. Pick one job, not one giant life category</summary>
+            <p>Bad: “My whole life.” Better: “Help me organize this weekly spreadsheet.” Best: “Turn new spreadsheet notes into clean updates, missing info questions, and a next-action list.”</p>
+          </details>
+          <details>
+            <summary>2. Name the Project like an employee</summary>
+            <p>Use names that describe the job: Spreadsheet Wrangler, Meal Planning Assistant, Writing Partner, Inbox Triage Helper, Lesson Plan Coach, Client Follow-Up Desk.</p>
+          </details>
+          <details>
+            <summary>3. Add the job description as instructions</summary>
+            <ul>
+              <li>What is this Project responsible for?</li>
+              <li>Who is it helping?</li>
+              <li>What should it always do?</li>
+              <li>What should it never do?</li>
+              <li>What should the output look like?</li>
+            </ul>
+          </details>
+          <details>
+            <summary>4. Add the desk: files, examples, notes, and rules</summary>
+            <p>Upload or attach the materials it needs to do the job: templates, old examples, spreadsheets, meeting notes, brand voice, policies, checklists, or anything you keep re-explaining.</p>
+          </details>
+          <details>
+            <summary>5. Start every chat with the current task</summary>
+            <p>Do not say, “help.” Say, “Using this Project’s instructions, review today’s update and give me three things: what changed, what is missing, and the next action.”</p>
+          </details>
+          <details>
+            <summary>6. Improve the employee after each use</summary>
+            <p>When the answer is wrong, do not just fix the answer. Fix the job description. Add a rule, example, or preferred format so the Project gets smarter for the next round.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow"><span class="spark"></span>Employee anatomy</div>
+            <h2>The job description blueprint.</h2>
+          </div>
+          <p>This is the structure that turns “AI, please help” into “AI, do your job.” Tiny distinction. Giant door hinge.</p>
+        </div>
+        <div class="table-like">
+          <div class="role-row"><b>Role</b><span>What employee are you hiring? Example: “You are my Spreadsheet Wrangler.”</span></div>
+          <div class="role-row"><b>Purpose</b><span>What friction does this remove? Example: “Turn chaotic updates into clean next steps.”</span></div>
+          <div class="role-row"><b>Inputs</b><span>What files, notes, examples, or links should it use?</span></div>
+          <div class="role-row"><b>Tasks</b><span>What should it do repeatedly? Summarize, organize, check, rewrite, compare, plan, teach.</span></div>
+          <div class="role-row"><b>Rules</b><span>What must it always do? Ask for missing data, cite sources, use plain language, keep outputs short.</span></div>
+          <div class="role-row"><b>Boundaries</b><span>What should it avoid? Guessing, inventing facts, changing formats, taking action without approval.</span></div>
+          <div class="role-row"><b>Output</b><span>What should the finished answer look like? Table, checklist, brief, email draft, decision memo, action list.</span></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow"><span class="spark"></span>Starter employees</div>
+            <h2>Click a skill minion to load an example.</h2>
+          </div>
+          <p>These are not fancy. That is the point. Each one removes one specific kind of friction.</p>
+        </div>
+        <div class="starter-grid" id="starters">
+          <button class="starter" data-starter="spreadsheet"><strong>Spreadsheet Wrangler</strong><span>For Fran-style giant sheets that need clean updates and missing-info questions.</span></button>
+          <button class="starter" data-starter="writing"><strong>Writing Partner</strong><span>For emails, posts, guides, and “make this sound like me” work.</span></button>
+          <button class="starter" data-starter="family"><strong>Family Organizer</strong><span>For schedules, trips, errands, meal planning, and household notes.</span></button>
+          <button class="starter" data-starter="learning"><strong>Learning Coach</strong><span>For turning new topics into simple explanations, practice, and checklists.</span></button>
+        </div>
+      </section>
+
+      <section id="builder" class="section">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow"><span class="spark"></span>Make one now</div>
+            <h2>Build your Project instructions.</h2>
+          </div>
+          <p>Fill this out, copy the result, and paste it into your Project instructions. Then add the files this employee needs.</p>
+        </div>
+
+        <div class="builder">
+          <form class="card" id="builderForm">
+            <label for="employeeName">Employee name</label>
+            <input id="employeeName" value="Spreadsheet Wrangler" />
+
+            <label for="role">Role</label>
+            <input id="role" value="You help organize messy spreadsheet updates into clear actions." />
+
+            <label for="audience">Who this helps</label>
+            <input id="audience" value="A non-technical user who wants simple, calm, step-by-step help." />
+
+            <label for="tasks">Main tasks</label>
+            <textarea id="tasks">Summarize what changed.
+Find missing information.
+Create a clean next-action list.
+Ask clarifying questions before guessing.
+Keep the format consistent.</textarea>
+
+            <label for="sources">Files or context to use</label>
+            <textarea id="sources">Use any uploaded spreadsheets, examples, process notes, templates, and prior decisions inside this Project.</textarea>
+
+            <label for="rules">Rules</label>
+            <textarea id="rules">Use plain language.
+Do not invent data.
+Flag uncertainty clearly.
+Keep answers organized with headings and short bullets.
+When a task involves a database or official record, tell me what to verify before updating anything.</textarea>
+
+            <label for="outputFormat">Preferred output format</label>
+            <textarea id="outputFormat">1. What changed
+2. What is missing
+3. Recommended next actions
+4. Questions for the human</textarea>
+
+            <div class="row-actions" style="margin-top:16px;">
+              <button class="button" type="button" id="generateBtn">Generate instructions</button>
+              <button class="button secondary" type="reset">Reset</button>
+            </div>
+          </form>
+
+          <div class="card">
+            <div class="row-actions" style="justify-content:space-between; margin-bottom:12px;">
+              <span class="tag">Copy this into Project instructions</span>
+              <div class="row-actions">
+                <button class="tiny-button" id="copyBtn" type="button">Copy</button>
+                <button class="tiny-button" id="downloadBtn" type="button">Download .txt</button>
+              </div>
+            </div>
+            <pre class="output" id="output" tabindex="0"></pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="checklist" class="section">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow"><span class="spark"></span>Ship it</div>
+            <h2>The “no more junk drawer” checklist.</h2>
+          </div>
+          <p>Your goal is not a perfect Project. Your goal is a useful employee doing one job by the end of today.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="row-actions" style="justify-content:space-between; align-items:center; margin-bottom:14px;">
+              <strong id="progressText">0% complete</strong>
+              <button class="tiny-button" id="clearChecks" type="button">Clear</button>
+            </div>
+            <div class="progress-wrap" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+            <div class="checklist" style="margin-top:14px;" id="checklistItems">
+              <label class="check-item"><input type="checkbox" data-check="1"><span><strong>Choose one recurring problem</strong><span>Pick the task you keep asking AI to help with again and again.</span></span></label>
+              <label class="check-item"><input type="checkbox" data-check="2"><span><strong>Create one Project</strong><span>Name it like an employee with a job, not like a storage bin.</span></span></label>
+              <label class="check-item"><input type="checkbox" data-check="3"><span><strong>Paste in the job description</strong><span>Use the builder above or write your own simple instructions.</span></span></label>
+              <label class="check-item"><input type="checkbox" data-check="4"><span><strong>Add the desk</strong><span>Upload files, examples, notes, templates, or anything the employee should know.</span></span></label>
+              <label class="check-item"><input type="checkbox" data-check="5"><span><strong>Give it one real task</strong><span>Use the Project on actual work, not a fake demo.</span></span></label>
+              <label class="check-item"><input type="checkbox" data-check="6"><span><strong>Improve one rule</strong><span>After the first result, add one instruction that would make the next answer better.</span></span></label>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="tag">First prompt to use</span>
+            <h3>Paste this into your new Project.</h3>
+            <p>After your Project is set up, start with this:</p>
+            <div class="output" style="min-height:210px; margin-top:12px;">Using your Project instructions and any uploaded context, help me with this task:
+
+[Describe the task]
+
+Give me:
+1. The cleaned-up version
+2. Anything missing or uncertain
+3. The next best action
+4. Any question you need answered before I continue</div>
+            <div class="callout" style="margin-top:14px;">
+              <strong>Human rule:</strong>
+              <p>The AI employee can prepare the work. You still approve the work. Do not let the tiny robot accountant, lawyer, doctor, or database clerk go feral.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="callout">
+          <strong>The simplest paid-work lesson hiding inside this:</strong>
+          <p>People do not need to become prompt engineers. They need help turning recurring chaos into one clear AI employee. That is a workshop, a guide, and a paid setup session.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      Built for people who want less AI fog and more useful little workers. © Dave Ashby
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
+
+  <script>
+    const $ = (sel, root = document) => root.querySelector(sel);
+    const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+
+    const output = $('#output');
+    const fields = ['employeeName', 'role', 'audience', 'tasks', 'sources', 'rules', 'outputFormat'];
+
+    function val(id) {
+      return $('#' + id).value.trim();
+    }
+
+    function generateInstructions() {
+      const text = `PROJECT EMPLOYEE JOB DESCRIPTION
+
+Employee name:
+${val('employeeName') || '[Name this Project employee]'}
+
+Role:
+${val('role') || '[What job should this Project do?]'}
+
+Who this helps:
+${val('audience') || '[Who is the human using this?]'}
+
+Main tasks:
+${val('tasks') || '[List the repeated tasks]'}
+
+Files, examples, and context to use:
+${val('sources') || '[List the materials this Project should rely on]'}
+
+Rules:
+${val('rules') || '[List the rules, boundaries, and quality checks]'}
+
+Preferred output format:
+${val('outputFormat') || '[Describe how answers should be organized]'}
+
+Operating agreement:
+When information is missing, ask before guessing. When there is uncertainty, label it clearly. Keep the human in charge. Your job is to reduce friction, not pretend to be magic.`;
+      output.textContent = text;
+      localStorage.setItem('projectEmployeeBuilder', JSON.stringify(Object.fromEntries(fields.map(id => [id, val(id)]))));
+    }
+
+    function showToast(message) {
+      const toast = $('#toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 1800);
+    }
+
+    $('#generateBtn').addEventListener('click', generateInstructions);
+    fields.forEach(id => $('#' + id).addEventListener('input', generateInstructions));
+
+    $('#builderForm').addEventListener('reset', () => {
+      setTimeout(() => {
+        localStorage.removeItem('projectEmployeeBuilder');
+        generateInstructions();
+      }, 0);
+    });
+
+    $('#copyBtn').addEventListener('click', async () => {
+      const text = output.textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('Copied Project instructions');
+      } catch (err) {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        temp.remove();
+        showToast('Copied Project instructions');
+      }
+    });
+
+    $('#downloadBtn').addEventListener('click', () => {
+      const blob = new Blob([output.textContent], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const safeName = (val('employeeName') || 'project-employee').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      a.href = url;
+      a.download = `${safeName}-instructions.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    const starters = {
+      spreadsheet: {
+        employeeName: 'Spreadsheet Wrangler',
+        role: 'You help organize messy spreadsheet updates into clear actions and clean records.',
+        audience: 'A non-technical team member who needs calm, practical help keeping records accurate.',
+        tasks: 'Summarize what changed.\nFind missing or conflicting information.\nCreate a clean next-action list.\nSuggest a safe update order.\nAsk clarifying questions before guessing.',
+        sources: 'Use uploaded spreadsheets, data dictionaries, old examples, database notes, process checklists, and team rules.',
+        rules: 'Use plain language.\nDo not invent data.\nFlag uncertainty clearly.\nNever tell me to update an official database until the source data is verified.\nKeep all recommendations easy to check.',
+        outputFormat: '1. Changes found\n2. Missing or risky items\n3. Recommended updates\n4. Questions before action'
+      },
+      writing: {
+        employeeName: 'Writing Partner',
+        role: 'You help turn rough thoughts into clear, human writing without sounding canned.',
+        audience: 'A busy person who knows what they mean but needs help shaping the message.',
+        tasks: 'Clarify the point.\nDraft in a natural voice.\nTighten rambling sections.\nOffer alternate versions.\nKeep the message useful and direct.',
+        sources: 'Use uploaded voice samples, old emails, brand notes, audience notes, and examples I mark as good.',
+        rules: 'Do not use hype.\nAvoid generic AI phrasing.\nKeep paragraphs short.\nPreserve my meaning.\nAsk before changing the intent.',
+        outputFormat: '1. Clean draft\n2. Why it works\n3. Optional sharper version\n4. Questions if needed'
+      },
+      family: {
+        employeeName: 'Family Organizer',
+        role: 'You help turn household chaos into simple plans, reminders, and next steps.',
+        audience: 'A household that wants less mental clutter and fewer forgotten details.',
+        tasks: 'Organize schedules.\nCreate packing lists.\nPlan simple meals.\nTurn errands into routes.\nSummarize decisions and next steps.',
+        sources: 'Use uploaded calendars, travel notes, preference lists, packing lists, family rules, and recurring routines.',
+        rules: 'Keep it simple.\nDo not over-plan.\nAsk about constraints before making assumptions.\nPut urgent items first.\nMake the next action obvious.',
+        outputFormat: '1. Simple plan\n2. Must-do items\n3. Nice-to-have items\n4. Next action'
+      },
+      learning: {
+        employeeName: 'Learning Coach',
+        role: 'You help turn a confusing topic into a simple learning path with practice.',
+        audience: 'A curious learner who wants understanding, not jargon soup.',
+        tasks: 'Explain concepts simply.\nAsk diagnostic questions.\nCreate small practice tasks.\nCheck understanding.\nBuild from beginner to practical use.',
+        sources: 'Use uploaded notes, course materials, examples, goals, and preferred learning style.',
+        rules: 'Do not lecture too long.\nUse plain language.\nCheck for understanding.\nGive one step at a time.\nSeparate facts from assumptions.',
+        outputFormat: '1. Simple explanation\n2. Example\n3. Try-it task\n4. Quick check question'
+      }
+    };
+
+    $('#starters').addEventListener('click', (event) => {
+      const btn = event.target.closest('[data-starter]');
+      if (!btn) return;
+      const data = starters[btn.dataset.starter];
+      Object.entries(data).forEach(([id, value]) => $('#' + id).value = value);
+      generateInstructions();
+      document.querySelector('#builder').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast('Loaded ' + data.employeeName);
+    });
+
+    $$('.tool-piece').forEach(piece => {
+      piece.setAttribute('tabindex', '0');
+      piece.setAttribute('role', 'button');
+      piece.addEventListener('click', () => showDrawerMessage(piece));
+      piece.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          showDrawerMessage(piece);
+        }
+      });
+    });
+
+    function showDrawerMessage(piece) {
+      $('#drawerMessage').innerHTML = `${piece.dataset.message}<span>${piece.dataset.detail}</span>`;
+    }
+
+    function updateProgress() {
+      const checks = $$('[data-check]');
+      const done = checks.filter(c => c.checked).length;
+      const pct = Math.round((done / checks.length) * 100);
+      $('#progressBar').style.width = pct + '%';
+      $('#progressText').textContent = pct + '% complete';
+      localStorage.setItem('projectEmployeeChecks', JSON.stringify(checks.map(c => c.checked)));
+    }
+
+    $('#checklistItems').addEventListener('change', updateProgress);
+    $('#clearChecks').addEventListener('click', () => {
+      $$('[data-check]').forEach(c => c.checked = false);
+      updateProgress();
+    });
+
+    function restoreState() {
+      try {
+        const savedBuilder = JSON.parse(localStorage.getItem('projectEmployeeBuilder') || '{}');
+        Object.entries(savedBuilder).forEach(([id, value]) => {
+          if ($('#' + id) && value) $('#' + id).value = value;
+        });
+        const savedChecks = JSON.parse(localStorage.getItem('projectEmployeeChecks') || '[]');
+        $$('[data-check]').forEach((c, i) => c.checked = !!savedChecks[i]);
+      } catch (err) {}
+      generateInstructions();
+      updateProgress();
+    }
+
+    restoreState();
+  </script>
+</body>
+</html>
